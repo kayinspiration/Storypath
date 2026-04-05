@@ -1,13 +1,11 @@
 "use client"
 
-import { useState, useCallback } from "react"
+import { useCallback } from "react"
 import { useEditor, useEditorDispatch } from "@/lib/editor-context"
 import { useI18n } from "@/lib/i18n"
 import { EditorToolbar } from "./editor-toolbar"
 import { FlowchartView } from "./flowchart-view"
 import { SceneCard } from "./scene-card"
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
-import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { useAutosave } from "@/hooks/use-autosave"
 import { toast } from "sonner"
@@ -18,9 +16,12 @@ export function EditorShell() {
   const { story, viewMode, selectedSceneId } = useEditor()
   const dispatch = useEditorDispatch()
   const { t } = useI18n()
-  const [previewOpen, setPreviewOpen] = useState(false)
 
   useAutosave()
+
+  const handlePreview = useCallback(() => {
+    window.open(`/editor/${story.id}/preview`, "_blank")
+  }, [story.id])
 
   const handlePublish = useCallback(async () => {
     const supabase = createClient()
@@ -70,7 +71,7 @@ export function EditorShell() {
   return (
     <div className="flex h-svh flex-col bg-background">
       <EditorToolbar
-        onPreview={() => setPreviewOpen(true)}
+        onPreview={handlePreview}
         onPublish={handlePublish}
       />
 
@@ -101,12 +102,6 @@ export function EditorShell() {
           </div>
         </ScrollArea>
       )}
-
-      <Sheet open={previewOpen} onOpenChange={setPreviewOpen}>
-        <SheetContent side="right" className="w-[400px] sm:max-w-none">
-          <SheetTitle>{t.editor.preview}</SheetTitle>
-        </SheetContent>
-      </Sheet>
     </div>
   )
 }
