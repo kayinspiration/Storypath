@@ -48,72 +48,79 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
+    /* DESIGN.md: "The Editorial Canvas" Tonal Architecture */
+    /* Primary: #4648d4 / Primary Container: #6063ee */
+    --primary: oklch(0.446 0.213 271.2);
     --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
+    /* Surface system: tonal layering instead of borders */
+    --background: oklch(0.977 0.002 247);        /* #f8f9fa — Surface base */
+    --foreground: oklch(0.185 0.005 285);         /* #191c1d — on-surface (no pure black) */
+    --card: oklch(1 0 0);                         /* #ffffff — surface-container-lowest (lifted) */
+    --card-foreground: oklch(0.185 0.005 285);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.185 0.005 285);
+    --secondary: oklch(0.965 0.002 247);          /* #f3f4f5 — surface-container-low */
+    --secondary-foreground: oklch(0.185 0.005 285);
+    --muted: oklch(0.965 0.002 247);              /* #f3f4f5 — surface-container-low */
+    --muted-foreground: oklch(0.37 0.015 285);    /* #464554 — on-surface-variant */
+    /* Accent/Tertiary: #904900 */
+    --accent: oklch(0.965 0.002 247);
+    --accent-foreground: oklch(0.482 0.13 62);    /* #904900 tertiary */
+    /* Error: #ba1a1a */
+    --destructive: oklch(0.505 0.194 24);
+    /* DESIGN.md "No-Line" rule: ghost borders at low opacity */
+    --border: oklch(0.85 0.01 285 / 40%);        /* outline-variant at ~20-40% */
+    --input: oklch(0.91 0.005 285);               /* surface-container-highest for inputs */
+    --ring: oklch(0.446 0.213 271.2);             /* primary for focus rings */
+    --chart-1: oklch(0.446 0.213 271.2);
+    --chart-2: oklch(0.504 0.207 271.2);
+    --chart-3: oklch(0.482 0.13 62);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar: oklch(0.977 0.002 247);
+    --sidebar-foreground: oklch(0.185 0.005 285);
+    --sidebar-primary: oklch(0.446 0.213 271.2);
     --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar-accent: oklch(0.965 0.002 247);
+    --sidebar-accent-foreground: oklch(0.185 0.005 285);
+    --sidebar-border: oklch(0.85 0.01 285 / 40%);
+    --sidebar-ring: oklch(0.446 0.213 271.2);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: oklch(0.165 0.005 285);
+    --foreground: oklch(0.945 0.002 247);
+    --card: oklch(0.215 0.005 285);
+    --card-foreground: oklch(0.945 0.002 247);
+    --popover: oklch(0.215 0.005 285);
+    --popover-foreground: oklch(0.945 0.002 247);
+    /* Primary Container: #6063ee in dark */
+    --primary: oklch(0.594 0.207 271.2);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.269 0.005 285);
+    --secondary-foreground: oklch(0.945 0.002 247);
+    --muted: oklch(0.269 0.005 285);
+    --muted-foreground: oklch(0.65 0.01 285);
+    --accent: oklch(0.269 0.005 285);
+    --accent-foreground: oklch(0.65 0.1 62);
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
+    --ring: oklch(0.594 0.207 271.2);
+    --chart-1: oklch(0.594 0.207 271.2);
+    --chart-2: oklch(0.504 0.207 271.2);
+    --chart-3: oklch(0.65 0.1 62);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar: oklch(0.165 0.005 285);
+    --sidebar-foreground: oklch(0.945 0.002 247);
+    --sidebar-primary: oklch(0.594 0.207 271.2);
     --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0.005 285);
+    --sidebar-accent-foreground: oklch(0.945 0.002 247);
     --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar-ring: oklch(0.594 0.207 271.2);
 }
 
 @layer base {
@@ -126,4 +133,100 @@
   html {
     @apply font-sans;
     }
+}
+
+/* DESIGN.md: Glass & Gradient utilities */
+@layer utilities {
+  .glass-panel {
+    background: oklch(0.977 0.002 247 / 70%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .dark .glass-panel {
+    background: oklch(0.165 0.005 285 / 70%);
+  }
+  .gradient-primary {
+    background: linear-gradient(135deg, oklch(0.446 0.213 271.2), oklch(0.504 0.207 271.2));
+  }
+  /* DESIGN.md: ambient shadows — felt, not seen */
+  .shadow-ambient {
+    box-shadow: 0 8px 32px -4px oklch(0.185 0.005 285 / 5%);
+  }
+  .shadow-ambient-lg {
+    box-shadow: 0 16px 64px -4px oklch(0.185 0.005 285 / 6%);
+  }
+}
+
+/* React Flow — Figma/FigJam style overrides */
+
+/* All handles: smooth transition */
+.react-flow__handle {
+  transition: transform 150ms, opacity 150ms, box-shadow 150ms, border-color 150ms;
+}
+.react-flow__handle:hover {
+  transform: scale(1.3);
+}
+
+/* Source handles (choice → ): always visible blue */
+.source-handle {
+  cursor: crosshair;
+}
+.source-handle:hover {
+  box-shadow: 0 0 0 4px oklch(0.446 0.213 271.2 / 25%);
+}
+
+/* Target handles (→ node): subtle by default, glow when connecting */
+.target-handle {
+  transition: transform 150ms, border-color 150ms, box-shadow 150ms, background-color 150ms;
+}
+
+/* When a connection is being dragged, highlight ALL target handles */
+.react-flow__node.connecting .target-handle,
+.react-flow .target-handle.connectingto,
+.react-flow__handle.connectable.target-handle {
+  border-color: oklch(0.446 0.213 271.2 / 60%) !important;
+}
+
+/* Target handles glow on hover during drag */
+.target-handle:hover {
+  border-color: oklch(0.446 0.213 271.2) !important;
+  background-color: oklch(0.446 0.213 271.2 / 15%) !important;
+  box-shadow: 0 0 0 6px oklch(0.446 0.213 271.2 / 20%);
+  transform: scale(1.4);
+}
+
+/* When connection is in progress, make targets pulse */
+.react-flow__renderer.connecting .target-handle {
+  border-color: oklch(0.446 0.213 271.2) !important;
+  background-color: oklch(0.446 0.213 271.2 / 10%) !important;
+  animation: target-pulse 1s ease-in-out infinite;
+}
+@keyframes target-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.446 0.213 271.2 / 30%); }
+  50% { box-shadow: 0 0 0 8px oklch(0.446 0.213 271.2 / 0%); }
+}
+
+/* Connection line while dragging — dashed animated */
+.react-flow__connection-line {
+  stroke-dasharray: 6 3;
+  animation: noodle-dash 0.4s linear infinite;
+}
+@keyframes noodle-dash {
+  to { stroke-dashoffset: -9; }
+}
+
+/* Controls & minimap */
+.react-flow__controls {
+  border: none !important;
+  box-shadow: 0 8px 32px -4px oklch(0.185 0.005 285 / 5%) !important;
+}
+.react-flow__controls button {
+  border: none !important;
+  background: oklch(1 0 0) !important;
+}
+.react-flow__controls button:hover {
+  background: oklch(0.965 0.002 247) !important;
+}
+.react-flow__minimap {
+  border: none !important;
 }
